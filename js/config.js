@@ -24,8 +24,8 @@ window.SITE = {
   // The anon key is meant to be public. Your data is protected by the rules in supabase/schema.sql.
   // While these are empty the site runs in demo mode and saves everything in THIS browser only.
   supabase: {
-    url: "",
-    anonKey: "",
+    url: "https://vhqkfmydljqdficghdhc.supabase.co",
+    anonKey: "sb_publishable_YUjfrTudBKSgzahspOFD-w_5qTLo9pL",
   },
 
   // Demo mode only: the password for admin.html. Ignored once Supabase is connected.
