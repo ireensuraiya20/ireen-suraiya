@@ -45,6 +45,11 @@ alter table public.advice   enable row level security;
 alter table public.presence enable row level security;
 alter table public.admins   enable row level security;
 
+-- RLS policies also need SQL privileges for the API roles to reach the tables.
+-- Policies below still restrict authenticated access to admins and public advice.
+grant select, insert, update, delete on public.messages, public.advice, public.presence to authenticated;
+grant select on public.advice to anon;
+
 -- Is the signed-in user an admin?
 create or replace function public.is_admin()
 returns boolean
