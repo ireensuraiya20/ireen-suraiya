@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Advice · Ireen Suraiya</title>
+  <meta name="description" content="Leave advice on how to improve this portfolio. Notes appear on a public wall.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Figtree:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main>
+  <div class="page-head">
+    <p class="eyebrow">Advice wall</p>
+    <h1>Got advice? <em>I'm listening.</em></h1>
+    <p>Tell me what I should do better, learn next or try on my own site. Notes you leave here show up on this page for everyone to read.</p>
+  </div>
+
+  <div class="advice-grid">
+    <form class="panel" id="advice-form">
+      <h2>Leave a note</h2>
+      <div class="field">
+        <label for="adv-name">Your name (optional)</label>
+        <input id="adv-name" maxlength="60" autocomplete="name">
+      </div>
+      <input class="hp" id="adv-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="field">
+        <label for="adv-body">Your advice</label>
+        <textarea id="adv-body" maxlength="1200" required placeholder="What would you change, add or try?"></textarea>
+        <p class="count" id="adv-count">0 / 1200</p>
+      </div>
+      <button class="btn" id="adv-send" type="submit" disabled>Post advice</button>
+      <p class="msg-ok" id="adv-ok" role="status" hidden>Thank you! Your advice is on the wall.</p>
+      <p class="msg-err" id="adv-err" role="alert" hidden></p>
+    </form>
+
+    <section aria-labelledby="h-advice-list">
+      <h2 id="h-advice-list" class="sr">Advice from visitors</h2>
+      <ul class="advice-list" id="advice-list"><li class="empty">Loading…</li></ul>
+    </section>
+  </div>
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/bot.js"></script>
+<script src="js/site.js"></script>
+<script src="js/advice.js"></script>
+</body>
+</html>
