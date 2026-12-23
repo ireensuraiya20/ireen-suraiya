@@ -15,6 +15,7 @@ window.SITE = {
   nav: [
     { href: "index.html#services", label: "Services" },
     { href: "index.html#work", label: "Work" },
+    { href: "blog.html", label: "Blog" },
     { href: "index.html#play", label: "Play" },
     { href: "advice.html", label: "Advice" },
     { href: "index.html#contact", label: "Contact" },

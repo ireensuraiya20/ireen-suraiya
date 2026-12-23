@@ -183,6 +183,52 @@ footer.foot a:hover { color: var(--accent); }
 .page-head h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(2.6rem, 7vw, 4.8rem); line-height: 1; text-wrap: balance; }
 .page-head h1 em { font-style: italic; color: var(--accent); }
 .page-head p { color: var(--muted); max-width: 56ch; }
+
+/* ---------- blog page ---------- */
+:root[data-page="blog"] {
+  --bg: #E7EAF3; --surface: #F7F5F8; --fg: #27344A; --muted: #59647D; --line: rgba(39,52,74,.18);
+  --accent: #86576B; --on-accent: #F0E6D8; --star: #A99BB8; --glow-rgb: 214,166,165;
+  --a1: #27344A; --a2: #626B91; --a3: #A99BB8; --a4: #D6A6A5; --a5: #F0E6D8;
+  color-scheme: light;
+}
+.blog-page { padding-bottom: 24px; }
+.blog-heading { padding-bottom: clamp(28px, 5vw, 54px); }
+.blog-intro {
+  position: relative; isolation: isolate; overflow: hidden; min-height: 340px;
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(220px, .9fr); align-items: center;
+  gap: 24px; padding: clamp(24px, 5vw, 52px); border-radius: 30px;
+  border: 1px solid var(--line); background: linear-gradient(120deg, color-mix(in srgb, var(--surface) 94%, transparent), color-mix(in srgb, #D6A6A5 24%, var(--surface)));
+}
+.blog-intro-copy { display: grid; justify-items: start; gap: 16px; position: relative; z-index: 1; }
+.blog-intro h2 { font-size: clamp(2.4rem, 5.3vw, 4.4rem); }
+.blog-intro h2 em, .blog-empty h2 em { color: var(--accent); }
+.blog-intro-copy > p:not(.eyebrow) { color: var(--muted); max-width: 52ch; margin-bottom: 4px; }
+.blog-orbit { position: relative; width: min(100%, 300px); aspect-ratio: 1; justify-self: center; display: grid; place-items: center; }
+.blog-orbit::before { content: ""; position: absolute; inset: 13%; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #D6A6A5 0, #A99BB8 48%, #626B91 100%); box-shadow: 0 28px 70px rgba(39,52,74,.2); }
+.blog-orbit-ring { position: absolute; width: 90%; height: 38%; border: 1px solid color-mix(in srgb, var(--accent) 54%, transparent); border-radius: 50%; transform: rotate(-34deg); }
+.ring-two { width: 58%; height: 100%; transform: rotate(36deg); border-color: color-mix(in srgb, var(--a2) 55%, transparent); }
+.blog-orbit-star { z-index: 1; color: var(--on-accent); font-size: clamp(3rem, 6vw, 5rem); line-height: 1; }
+.blog-orbit-label { position: absolute; right: 0; bottom: 8%; z-index: 2; padding: 12px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--accent); font-family: var(--font-mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; line-height: 1.45; }
+.blog-topics { padding-block: clamp(60px, 9vw, 108px) clamp(52px, 7vw, 80px); }
+.blog-topic-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.blog-topic { display: grid; align-content: start; gap: 14px; min-height: 220px; padding: 24px; border: 1px solid var(--line); border-radius: 22px; background: color-mix(in srgb, var(--surface) 86%, transparent); }
+.topic-mark { font-family: var(--font-mono); font-size: .68rem; letter-spacing: .12em; color: var(--accent); }
+.blog-topic h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.8rem; line-height: 1.05; }
+.blog-topic p { color: var(--muted); font-size: .95rem; }
+.blog-empty { display: grid; justify-items: center; text-align: center; gap: 14px; padding: clamp(34px, 7vw, 68px) 20px; margin-bottom: clamp(42px, 7vw, 84px); border-block: 1px solid var(--line); }
+.blog-empty-star { color: var(--accent); font-size: 2rem; line-height: 1; }
+.blog-empty h2 { font-size: clamp(2.2rem, 5vw, 3.8rem); }
+.blog-empty > p:not(.eyebrow) { max-width: 54ch; color: var(--muted); }
+.blog-empty .btn { margin-top: 8px; }
+@media (max-width: 760px) {
+  .blog-intro { grid-template-columns: minmax(0, 1fr); }
+  .blog-orbit { width: min(72vw, 260px); }
+  .blog-topic-grid { grid-template-columns: minmax(0, 1fr); }
+  .blog-topic { min-height: 0; }
+}
+@media (max-width: 380px) {
+  .nav { gap: 8px; font-size: .6rem; letter-spacing: .04em; }
+}
 .advice-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(24px, 5vw, 56px); padding-block: 36px 80px; align-items: start; }
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 26px; padding: clamp(20px, 3vw, 30px); display: grid; gap: 16px; }
 .panel h2 { font-size: 2rem; }
